@@ -1,4 +1,18 @@
-# Level Up – local copy
+# Level Up
+
+**Live: https://merksder.github.io/Level-Up/**
+
+## Deployment
+
+This repo auto-deploys with GitHub Pages: every push to `main` publishes the site
+to the URL above within a minute or two. There is no build step; the files in the repo
+root are served as-is. You can follow each deploy under the repo's **Actions** tab
+("pages build and deployment"). The empty `.nojekyll` file tells Pages to skip its
+Jekyll processing and serve the files untouched.
+
+Pages settings: *Settings → Pages → Source: Deploy from a branch → `main` / (root)*.
+
+## About
 
 This is your Claude artifact "Level Up", exported as a plain static web project
 (HTML + JS + textures). The game code is unchanged.
