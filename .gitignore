@@ -1,0 +1,11 @@
+.DS_Store
+Thumbs.db
+*.log
+node_modules/
+.env
+.env.*
+.vscode/
+.idea/
+/tmp/
+/scratch/
+.claude/settings.local.json
