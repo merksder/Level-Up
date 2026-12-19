@@ -1,0 +1,105 @@
+{
+  "_about": "Plan for tools/split-artifact.js: how the single artifact index.html is cut into files. Blocks are matched in document order; the tool stops if the counts do not match. 'from' = the start of the line where a game file begins (must be unique and at the top level of the game block). 'hoist' = top-level functions moved into an earlier file because code there calls them while the page loads (inside one block that worked through hoisting; the position of a function declaration has no other effect). Groupings keep load-time dependencies in one file. Written for v128; re-check against each new artifact export.",
+  "styles": [
+    {
+      "file": "css/base.css",
+      "about": "base styles: dragon book, map overlay, small HUD parts"
+    },
+    {
+      "file": "css/main.css",
+      "about": "main app styles"
+    },
+    {
+      "file": "css/ui-gold.css",
+      "about": "dark-gold UI (v107+): menus, tabs, 3D HUD, phone layout"
+    }
+  ],
+  "scripts": [
+    {
+      "file": "js/boot.js",
+      "about": "first script: UI flags and html classes"
+    },
+    {
+      "file": "js/gfx.js",
+      "about": "window.GFX: graphics foundation (HDR, textures, shared shader code)"
+    },
+    {
+      "file": "js/louis3d.js",
+      "about": "input helpers and the 3D hero figure Louis3D()"
+    },
+    {
+      "dir": "js/game",
+      "about": "the game: one block in the artifact, now files that load in this order and share one global scope",
+      "parts": [
+        {
+          "file": "01-life-app.js",
+          "from": "const WORLDS=[",
+          "about": "life areas, quests, daily tasks, levels, quotes, HUD, tabs Start/Heute/Woche"
+        },
+        {
+          "file": "02-dragons-app.js",
+          "from": "function maxStreak(",
+          "about": "dragon colours and pictures, trophies, tabs Drachen/Belohnungen"
+        },
+        {
+          "file": "03-map.js",
+          "from": "function flame(",
+          "about": "2D map: houses and estate, Ritterland (knights, their dragons, arena tournaments), terrain (trees, lake, mountains, river, coast), map background, house and hall basics"
+        },
+        {
+          "file": "04-house-hero-items.js",
+          "from": "// ===== v84: items, the backpack",
+          "about": "items, backpack, chest, smith, villagers, armour, hero"
+        },
+        {
+          "file": "05-world3d-setup.js",
+          "from": "// ===== Ich-Sicht: the whole island in 3D",
+          "about": "3D first-person setup, dragon kit, open/close 3D"
+        },
+        {
+          "file": "06-dragon-island.js",
+          "from": "// ===== v73: straw nests",
+          "about": "eggs and nests, dragon island, trips, raids, Sokratis, dragon shop, arena duel",
+          "hoist": [
+            "sm"
+          ]
+        },
+        {
+          "file": "07-magier-insel.js",
+          "from": "const MI={cx:",
+          "about": "Magierinsel: castle, terrain, enemies"
+        },
+        {
+          "file": "08-world3d.js",
+          "from": "function buildWorld(",
+          "about": "buildWorld(): the whole 3D world (one large function)"
+        },
+        {
+          "file": "09-map-view.js",
+          "from": "function vKarte(",
+          "about": "tab Karte: map view, rain, whistle, walking, people and chats, the people loop (npcTick), day/night, zoom; hero points and saving/loading"
+        },
+        {
+          "file": "10-audio.js",
+          "from": "const SND=",
+          "about": "music, sounds, voices (SND)"
+        },
+        {
+          "file": "11-ui-gold.js",
+          "from": "const UGI=",
+          "about": "dark-gold UI: icons, HUD, settings, start view, dragon tab"
+        },
+        {
+          "file": "12-model3d.js",
+          "from": "function M3D(",
+          "about": "M3D(): 3D models in the app (hero, dragons)"
+        },
+        {
+          "file": "13-start.js",
+          "from": "render();",
+          "about": "start-up: first render, intro screen, loading the save, global event handlers. Must stay the last file"
+        }
+      ]
+    }
+  ]
+}

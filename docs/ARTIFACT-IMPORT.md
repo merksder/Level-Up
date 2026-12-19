@@ -25,6 +25,23 @@ This is the procedure to bring an exported artifact `index.html` into the repo. 
    - STATE.md: current version, and tick the import step.
 6. **Commit** `vNNN: import artifact export` → PR → merge → tag `vNNN` (after the user's OK).
 
+## The cleanup (ROADMAP step 2), right after the import
+
+Turns the single file into `css/` + `js/` files. Nothing changes for the player.
+
+1. Dry run: `node tools/split-artifact.js`
+   - If it says **STOP**: the new file has a different shape (more `<style>`/`<script>` blocks, an
+     anchor line that changed). Fix `tools/split-plan.json` (add a file, adjust a `from` line).
+   - **LOAD-TIME FORWARD REFERENCES** must be empty. If not, keep the two areas in one file, or
+     add the needed function to `hoist` of the earlier file.
+   - **CALLBACKS STARTED AT LOAD** are fine as long as they are clicks/keys/touch handlers or timers
+     of a second or more. An animation-frame loop must sit in the same file as what it calls.
+2. Write it: `node tools/split-artifact.js --out site`, then `python3 tools/check.py`.
+3. Test against the original (serve the previous commit on another port): every tab, the 3D world,
+   music, save → reload, phone size, no console errors.
+4. Update ARCHITECTURE.md, CHANGELOG, ROADMAP, deploy, ask Louis to play it.
+5. Delete `tools/split-artifact.js` and `tools/split-plan.json` (one-time tools; they stay in git).
+
 ## Useful commands
 
 ```bash

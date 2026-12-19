@@ -8,7 +8,8 @@ Checks:
   2. Every local file referenced from HTML/CSS (src=, href=, url()) and every literal
      "tex/", "music/", "fonts/", "vendor/" path in JS exists in site/.
   3. External URLs are on the allow-list (no new CDNs, see DECISIONS D-007).
-  4. Version consistency: APPVER in the game code == latest vN in CHANGELOG.md == STATE.md.
+  4. Version consistency: APPVER in the game code == latest vN in CHANGELOG.md == STATE.md
+     == every ?v=<n> on local css/js links in index.html.
   5. JavaScript syntax of inline <script> blocks and site/**/*.js (needs Node; skipped otherwise).
 
 Exit code 1 on errors. Warnings do not fail the check.
@@ -111,6 +112,11 @@ def check_versions():
         err("CHANGELOG.md has no '## vN' entry")
     elif int(m.group(1)) != ver:
         err(f"APPVER={ver} in code but the latest CHANGELOG version is v{m.group(1)}")
+
+    # cache-busting: every "?v=<n>" on local css/js links in index.html must be the game version
+    for m in re.finditer(r'(?:src|href)="([^":]+\.(?:js|css))\?v=(\d+)"', read(SITE / "index.html")):
+        if int(m.group(2)) != ver:
+            err(f"site/index.html: {m.group(1)}?v={m.group(2)} but APPVER={ver} (update every ?v= when the version changes)")
 
     st = ROOT / "docs" / "STATE.md"
     m = re.search(r"\*\*Current version:\*\*\s*v(\d+)", read(st)) if st.exists() else None

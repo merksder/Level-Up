@@ -70,7 +70,8 @@ The UI language is **German (Swiss conventions: "CHF", no "ß", e.g. "grösser")
   per origin). UI settings live in `localStorage` keys prefixed `lu_`.
 - **Claude-only features** (`window.claude.use("tts")`, `"sample"`, "Claude fragen") are detected
   at runtime and hidden or silent on the hosted site.
-- **Hosting**: GitHub Pages (free), deployed by a GitHub Actions workflow from `site/`.
+- **Hosting**: GitHub Pages (free). Every push to `main` is checked and deployed automatically
+  from `site/` (about 1–2 minutes until it is live).
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for the code structure.
 
@@ -82,7 +83,8 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for the code structure.
 - **2026-12-19**: project set up for clean development: `site/` folder, docs, roadmap, changelog,
   session state, rules for Claude, CI check and Pages deploy workflow.
 - **Next**: import the final artifact version, then split the single 2 MB file into a clean
-  structure without changing behaviour. From then on all development happens in this repo.
+  structure without changing anything for the player (tool prepared and tested on v128).
+  From then on all development happens in this repo.
 
 ## 5. Where we want to go
 
@@ -95,16 +97,15 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for the code structure.
 5. A "red line": the roadmap and the session state make sure nothing gets lost between sessions
    and agents.
 
-**Open for discussion (not decided yet)** — collected in [ROADMAP.md](ROADMAP.md#backlog-ideas-not-agreed):
-- Save-game safety outside Claude: export/import of the save, or a small sync backend, since
-  `localStorage` is per device.
-- Replacements for Claude-only features (voice/TTS, "Claude fragen", push reminders).
-- Performance and loading (20 MB music, 9 MB textures, a large JS file) — lazy loading, compression.
-- Who plays it: only Louis, or a version other people can use with their own quests?
-- Licence and credits for all assets (the music source has to be documented).
+**The order:** (1) bring in the latest game file from the artifact, (2) clean it up into a solid
+structure with *everything working exactly as before*, (3) keep building new features, one version
+at a time. See [ROADMAP.md](ROADMAP.md).
+
+**Ideas for later** are collected in the idea list in [ROADMAP.md](ROADMAP.md#idea-list-not-agreed-yet).
 
 ## 6. People and roles
 
-- **Repo owner**: `merksder` (GitHub). Contributors work through branches and pull requests.
-- **Claude** (Claude Code) does most of the implementation, following [CLAUDE.md](../CLAUDE.md):
-  it proposes, the user decides, and only agreed steps go into the plan.
+- **Repo owner**: `merksder` (GitHub). Changes go straight to `main` and deploy automatically (D-008).
+- **Louis** decides what the game should do next and plays every new version.
+- **Claude** (Claude Code) builds it, following [CLAUDE.md](../CLAUDE.md): it explains in plain
+  words, proposes next steps, and only agreed steps go into the plan.

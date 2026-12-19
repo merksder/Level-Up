@@ -1,48 +1,43 @@
 # Roadmap — the red line
 
 > Big picture: where we come from, where we are, where we go next.
-> - **Only agreed items** go into the phases. Ideas live in the backlog until the user agrees.
+> - **Only agreed items** go into the phases. Ideas live in the idea list until the user agrees.
 > - Update at the end of every version: tick what is done, move "Now", add a version-history line.
 > - The detailed per-version record is in [CHANGELOG.md](../CHANGELOG.md); the hand-off for the
 >   next session is in [STATE.md](STATE.md).
 
 ## Now
 
-**Version:** v128 (last artifact export in the repo) · **Phase:** 1 — Final artifact import
-**Next agreed step:** import the final artifact version as soon as the worker finishes it.
+**Version:** v128 (last artifact export in the repo) · **Step:** 1 — Bring in the latest game file
+**Next:** as soon as the artifact chat has finished its update, Louis copies the latest game file
+into this repo, then Claude does the cleanup (step 2).
 
-## Phases
+## The plan
 
-### Phase 0 — Project setup ✅ (2026-12-19)
-- [x] `site/` folder for everything deployed; repo root for docs and tooling
-- [x] Docs: PROJECT, ARCHITECTURE, ROADMAP, STATE, DECISIONS, CHANGELOG, CREDITS, ARTIFACT-IMPORT
-- [x] CLAUDE.md with rules, session protocol and the end-of-version ritual
-- [x] `/pickup` and `/wrap-up` skills for Claude
-- [x] `tools/check.py` (paths, external URLs, version consistency, JS syntax) + local serve scripts
-- [x] GitHub Actions workflow: check on PRs, check + deploy `site/` on `main`
-- [ ] Switch GitHub Pages source to **GitHub Actions** (repo owner, one-time, see README)
+### Step 0 — Set up the project ✅ (2026-12-19)
+- [x] Game in `site/`, docs and tools around it
+- [x] Docs: project description, roadmap, state, changelog, decisions, architecture, credits, glossary
+- [x] CLAUDE.md: how to talk to the user, coding rules, the end-of-version routine incl. deploy
+- [x] Automatic check + deploy to GitHub Pages on every push to `main`
+- [x] Cleanup tool written and tested on v128 (`tools/split-artifact.js`, see ARTIFACT-IMPORT.md)
+- [ ] Switch GitHub Pages to "GitHub Actions" (repo owner, one-time; see README)
 
-### Phase 1 — Final artifact import
-- [ ] Copy the final artifact `index.html` to `site/index.html` ([procedure](ARTIFACT-IMPORT.md))
-- [ ] Make it run outside Claude (vendor three.js, new assets, the missing `voice/` folder), check passes, play-tested
-- [ ] Record it (CHANGELOG, version history, STATE) and tag the baseline version
-- [ ] Retire the artifact: from here on, changes only in this repo
+### Step 1 — Bring in the latest game file
+- [ ] Louis copies the latest artifact file over `site/index.html` (and the `voice/` folder if it exists)
+- [ ] Claude makes it run outside Claude, checks it, records it, deploys it ([procedure](ARTIFACT-IMPORT.md))
+- [ ] From then on the artifact is retired: all changes happen in this repo
 
-### Phase 2 — Clean split (no behaviour change)
-- [ ] Move the 3 `<style>` blocks to `site/css/`
-- [ ] Move the small scripts to `site/js/` (boot, gfx, louis3d)
-- [ ] Split the main game script into `site/js/game/*.js` along its sections, same order, classic scripts
-- [ ] Play-test after each step; update ARCHITECTURE.md
-- [ ] Format the code for readability (separate version, still no behaviour change)
+### Step 2 — Cleanup: a solid structure, nothing changes for the player
+Keep it simple. The goal is a structure that is easy to keep building on, not perfection.
+- [ ] Run the split tool on the new file: CSS into `site/css/`, code into `site/js/` and
+      `site/js/game/` (13 files by area). Adjust `tools/split-plan.json` if the new file differs.
+- [ ] Test it against the original: every tab, 3D world, music, save → reload, phone size
+- [ ] Update ARCHITECTURE.md (which file does what), deploy, Louis plays it to confirm
+- [ ] Remove the one-time split tool afterwards (it stays in the git history)
 
-### Phase 3 — Hardening (to be scoped with the user)
-- [ ] Save-game safety outside Claude (at least export/import of the save)
-- [ ] Decide what replaces the Claude-only features (voice, "Claude fragen", reminders)
-- [ ] Loading performance (music/texture size, lazy loading)
-- [ ] Complete CREDITS.md (music source and licence)
-
-### Phase 4+ — New game features
-To be defined with the user. Candidates are in the backlog below.
+### Step 3 — New features (ongoing)
+Louis describes what he wants, Claude builds it as the next version, deploys it and reports back.
+Each version follows the routine in CLAUDE.md section 7. Ideas collect in the list below.
 
 ## Version history
 
@@ -50,6 +45,7 @@ One line per version. Repo era first, then the artifact era (from the in-game "N
 
 | Version | Date | Summary |
 |---|---|---|
+| (setup 2) | 2026-12-19 | Plain-language rules, deploy routine, glossary, cleanup tool (tested, not applied yet). |
 | (setup) | 2026-12-19 | Project structure, docs, rules, CI/deploy. Game code unchanged. |
 | v128 | 2026-12-17 | Smooth flight and own arena music · imported with music files |
 | v127 | artifact | Better music that follows what is happening |
@@ -80,14 +76,13 @@ One line per version. Repo era first, then the artifact era (from the in-game "N
 | v102 | artifact | New graphics foundation (HDR, linear colour) on PC |
 | ≤ v101 | artifact | Life app, quests, XP/levels, shop, map, dragons, Ritterland (v79), arena (v80), Halle, inventory (v84), hero points/missions (v85) … |
 
-## Backlog (ideas, not agreed)
+## Idea list (not agreed yet)
 
-Ideas go here first. They move into a phase only after the user agrees.
+Ideas go here first. They become a version only after the user agrees.
 
-- Save export/import button (JSON file) and/or a small sync backend
-- Offline support / installable PWA (manifest + service worker)
-- Self-host Sora and Inter fonts (no Google Fonts request)
-- Compress music (e.g. lower bitrate or OGG/Opus) and load tracks on demand
-- ES modules instead of global classic scripts (after Phase 2)
-- Lightweight automated smoke test in a headless browser (start screen loads, no console errors)
-- Replace Claude TTS with the browser's speech synthesis or pre-recorded audio
+- Save-game export/import (a file), so progress can move between devices
+- Readable formatting of the existing code (very long lines) — only if it helps, as its own version
+- Self-host the Sora and Inter fonts (no request to Google)
+- Smaller music files / load tracks only when needed (faster start on phones)
+- Offline support / install as an app on the phone (PWA)
+- Replacements for Claude-only features (voice, "Claude fragen", reminders)

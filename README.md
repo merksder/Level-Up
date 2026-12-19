@@ -21,23 +21,25 @@ Before committing: `python3 tools/check.py`.
 | | |
 |---|---|
 | [docs/STATE.md](docs/STATE.md) | Where we are right now and the agreed next steps |
-| [docs/ROADMAP.md](docs/ROADMAP.md) | The red line: phases, version history, backlog |
+| [docs/ROADMAP.md](docs/ROADMAP.md) | The red line: the plan, version history, idea list |
 | [CHANGELOG.md](CHANGELOG.md) | Every version in detail |
 | [docs/PROJECT.md](docs/PROJECT.md) | What the game is and where it is going |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Code structure |
 | [docs/DECISIONS.md](docs/DECISIONS.md) | Decision log |
+| [docs/GLOSSARY.md](docs/GLOSSARY.md) | The technical words, in plain language |
 | [CLAUDE.md](CLAUDE.md) | Rules and workflow for Claude Code (and humans) |
 
 ## Structure
 
 - `site/` — the game. Deployed as-is, nothing else goes in here.
 - `docs/` — project documentation.
-- `tools/` — local server and checks.
+- `tools/` — local server, checks, deploy helper, the one-time cleanup tool.
 
 ## Deployment
 
 Every push to `main` runs the checks and deploys `site/` to GitHub Pages
-(`.github/workflows/pages.yml`). Pull requests run the checks only.
+(`.github/workflows/pages.yml`); it is live after about 1–2 minutes (`tools/wait-for-deploy.sh`
+reports when). Pull requests run the checks only.
 
 One-time setting: *Settings → Pages → Build and deployment → Source: **GitHub Actions***.
 
