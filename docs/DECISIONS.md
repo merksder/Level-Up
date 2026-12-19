@@ -28,7 +28,7 @@
   No changes are ported back to the artifact.
 
 ### D-005 — The cleanup is a mechanical, verified 1:1 split
-- **Date:** 2026-12-19 · **By:** Claude · **Status:** Proposed (tested on v128; confirm before step 2)
+- **Date:** 2026-12-19 · **By:** Claude, approved by user · **Status:** Accepted
 - **What:** `tools/split-artifact.js` moves the CSS and JS out of `index.html` into files, without
   renaming or rewriting code. The game files stay classic `<script>` tags in the original order,
   sharing one global scope (no ES modules). The only code-level changes: the outer `{ }` of the
